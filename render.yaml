@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: f1-argentina-api
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: npm install && npm run build && npm run db:init
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ERGAST_BASE_URL
+        value: https://api.jolpi.ca/ergast/f1
+      - key: OPENF1_BASE_URL
+        value: https://api.openf1.org/v1
