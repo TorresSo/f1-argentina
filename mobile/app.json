@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "F1 Argentina",
+    "slug": "f1-argentina",
+    "scheme": "f1ar",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#0A0A0B"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.f1argentina.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "UIBackgroundModes": ["remote-notification", "fetch"]
+      }
+    },
+    "android": {
+      "package": "com.f1argentina.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0A0B"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "F1 Argentina",
+      "shortName": "F1 AR",
+      "lang": "es-AR",
+      "themeColor": "#E10600",
+      "backgroundColor": "#0A0A0B",
+      "display": "standalone",
+      "orientation": "portrait",
+      "description": "F1 para fanáticos argentinos: calendario, pilotos, equipos y prode. Todo en GMT-3."
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      ["expo-notifications", { "color": "#E10600" }]
+    ],
+    "extra": {
+      "router": { "origin": false }
+    },
+    "experiments": { "typedRoutes": true }
+  }
+}

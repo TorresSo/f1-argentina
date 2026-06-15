@@ -1,0 +1,44 @@
+# F1 Argentina API — config para Fly.io.
+# Región eze (Buenos Aires) — menor latencia para usuarios argentinos.
+# Cambialo a "gru" (São Paulo) si eze tiene capacidad llena en tu cuenta.
+
+app = "f1-argentina-api"
+primary_region = "eze"
+kill_signal = "SIGINT"
+kill_timeout = "30s"
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  LOG_LEVEL = "info"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # NO autodetener: el cron de scoring necesita el proceso vivo.
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 200
+    soft_limit = 150
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/v1/health"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256
+
+[deploy]
+  release_command = "node dist/scripts/init-db.js"

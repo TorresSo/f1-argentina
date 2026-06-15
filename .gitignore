@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
+
+# PGlite local data
+backend/data/
+
+# Expo
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
